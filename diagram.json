@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "author": "BRAVEHEART THE LION",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-st-nucleo-c031c6", "id": "nucleo", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 82.8,
+      "left": 397.8,
+      "attrs": { "color": "limegreen", "flip": "1" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 215.15,
+      "left": 345.6,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 259.2,
+      "left": 384,
+      "rotate": 180,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 130.8,
+      "left": 397.8,
+      "attrs": { "color": "red", "flip": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": 178.8,
+      "left": 397.8,
+      "attrs": { "color": "yellow", "flip": "1" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 167.15,
+      "left": 345.6,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 119.15,
+      "left": 345.6,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 253.55,
+      "left": 355.2,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "r3:2", "led1:A", "limegreen", [ "v0" ] ],
+    [ "r2:2", "led2:A", "red", [ "v0" ] ],
+    [ "r1:2", "led3:A", "green", [ "v0" ] ],
+    [ "r4:2", "bz1:2", "red", [ "v0" ] ],
+    [ "nucleo:PB3", "r3:1", "limegreen", [ "h53.97", "v-143.17" ] ],
+    [ "nucleo:PB4", "r2:1", "red", [ "h44.37", "v-75.97" ] ],
+    [ "nucleo:PB5", "r1:1", "yellow", [ "h63.57", "v-18.37" ] ],
+    [ "led1:C", "led2:C", "black", [ "v0", "h28.4", "v48" ] ],
+    [ "led3:C", "led2:C", "black", [ "v0", "h28.4", "v-48" ] ],
+    [ "nucleo:PB6", "r4:1", "blue", [ "h63.57", "v-27.97" ] ],
+    [ "nucleo:GND.1", "led1:C", "black", [ "h-29.78", "v-229.57", "h470.4", "v144" ] ],
+    [ "nucleo:GND.4", "bz1:1", "black", [ "h-39.38", "v135.23", "h499.2", "v-96" ] ]
+  ],
+  "dependencies": {}
+}
